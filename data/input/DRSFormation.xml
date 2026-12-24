@@ -3,14 +3,62 @@
     <instrument>
         <id>0</id>
         <parameters>
-            <central_frequency unit="Hz">9e6</central_frequency>
-            <bandwidth unit="Hz">2.8e6</bandwidth>
-            <PRF unit="Hz">400</PRF>
+            <central_frequency unit="Hz">45e6</central_frequency>
+            <bandwidth unit="Hz">10e6</bandwidth>
+            <PRF unit="Hz">1200</PRF>
             <sampling_frequency unit="Hz">12e6</sampling_frequency>
-            <chirp_pulse_width unit="s">250e-6</chirp_pulse_width>
-            <transmitted_power unit="W">7.24</transmitted_power>
+            <chirp_pulse_width unit="s">100e-6</chirp_pulse_width>
+            <transmitted_power unit="W">800</transmitted_power>
             <antenna_array_factor unit="dB">0</antenna_array_factor>
-            <antenna_losses unit="dB">3</antenna_losses>
+            <antenna_losses unit="dB">0</antenna_losses>
+            <windowing_factor>1.5</windowing_factor>
+            <antenna_pattern>ISOTROPIC</antenna_pattern>
+            <noise_figure unit="dB">5</noise_figure>
+            <altitude unit="m">500e3</altitude>
+            <antenna_cross_polarization>
+                <amplitude unit="dB">-100</amplitude>
+                <phase unit="rad">0</phase>
+            </antenna_cross_polarization> <!-- For the moment, keep both x-talk components the same-->
+        </parameters>
+        <receiver>True</receiver>
+        <transmitter>True</transmitter>
+    </instrument>
+
+    <instrument>
+        <id>1</id>
+        <parameters>
+            <central_frequency unit="Hz">45e6</central_frequency>
+            <bandwidth unit="Hz">10e6</bandwidth>
+            <PRF unit="Hz">1200</PRF>
+            <sampling_frequency unit="Hz">12e6</sampling_frequency>
+            <chirp_pulse_width unit="s">100e-6</chirp_pulse_width>
+            <transmitted_power unit="W">800</transmitted_power>
+            <antenna_array_factor unit="dB">0</antenna_array_factor>
+            <antenna_losses unit="dB">0</antenna_losses>
+            <windowing_factor>1.5</windowing_factor>
+            <antenna_pattern>ISOTROPIC</antenna_pattern>
+            <noise_figure unit="dB">5</noise_figure>
+            <altitude unit="m">500e3</altitude>
+            <antenna_cross_polarization>
+                <amplitude unit="dB">-100</amplitude>
+                <phase unit="rad">0</phase>
+            </antenna_cross_polarization> <!-- For the moment, keep both x-talk components the same-->
+        </parameters>
+        <receiver>True</receiver>
+        <transmitter>True</transmitter>
+    </instrument>
+
+    <instrument>
+        <id>2</id>
+        <parameters>
+            <central_frequency unit="Hz">45e6</central_frequency>
+            <bandwidth unit="Hz">10e6</bandwidth>
+            <PRF unit="Hz">1200</PRF>
+            <sampling_frequency unit="Hz">12e6</sampling_frequency>
+            <chirp_pulse_width unit="s">100e-6</chirp_pulse_width>
+            <transmitted_power unit="W">800</transmitted_power>
+            <antenna_array_factor unit="dB">0</antenna_array_factor>
+            <antenna_losses unit="dB">0</antenna_losses>
             <windowing_factor>1.5</windowing_factor>
             <antenna_pattern>ISOTROPIC</antenna_pattern>
             <noise_figure unit="dB">5</noise_figure>

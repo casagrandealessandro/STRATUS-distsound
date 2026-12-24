@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<monte_carlo>
+    <num_runs>100</num_runs>
+    <sensor_position_errors>
+        <enabled>true</enabled>
+        <across_track_error>
+            <distribution>
+                <type>normal</type>
+                <mean unit="m">0</mean>
+                <std_dev unit="m">5</std_dev>
+            </distribution>
+            <range unit="m">10</range>  <!-- goes from -10 to 10 m -->
+        </across_track_error>
+        <along_track_error>
+            <distribution>
+                <type>normal</type>
+                <mean unit="m">0</mean>
+                <std_dev unit="m">5</std_dev>
+            </distribution>
+            <range unit="m">10</range>
+        </along_track_error>
+    </sensor_position_errors>
+</monte_carlo>
+
+
+        

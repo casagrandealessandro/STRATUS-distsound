@@ -524,7 +524,7 @@ def main(argv: List[str] = None) -> int:
     output_root.mkdir(parents=True, exist_ok=True)
     pt.utils.clear_dir(output_root)
 
-    config, sim_iono, sim_errors = pt.utils.load_input_files(Path(args.input), logger)
+    config, sim_iono, sim_errors, execute_monte_carlo = pt.utils.load_input_files(Path(args.input), logger)
 
     # Initialize formation, scenario, ionosphere and noise classes.
     logger.info("Configure general classes.")
@@ -532,6 +532,21 @@ def main(argv: List[str] = None) -> int:
     scenario = pt.Scenario(config["scenario"], logger)
     ionosphere = pt.Ionosphere(config["ionosphere"], logger)
     noise = pt.Noise(config["noise"], logger)
+    monte_carlo = config["monte_carlo"] if "monte_carlo" in config else None
+
+    # Initialize Monte Carlo settings.
+    if execute_monte_carlo:
+        if not sim_errors:
+            logger.warning(
+                "Monte Carlo simulation is enabled, but formation errors are disabled. "
+                "Monte Carlo will not be performed."
+            )
+        else:
+            logger.info("Monte Carlo simulation enabled.")
+            num_runs = monte_carlo.num_runs
+    else:
+        logger.info("Monte Carlo simulation disabled.")
+        num_runs = 1
 
     # Recap function: writes a recap of the formation, scenario, and which case of error we are considering.
     print_recap(sim_errors, sim_iono, formation, scenario, logger)
@@ -540,13 +555,17 @@ def main(argv: List[str] = None) -> int:
     compute_all_metrics(
         formation, scenario, ionosphere, noise, output_root / "nominal", logger, doNominal=True, sim_iono=False
     )
-
+    
     # Compute metrics considering error sources and ionosphere.
     if sim_iono or sim_errors:
         logger.info("Compute metrics for error case")
         # Case with formation error.
         if sim_errors:
-            pt.accuracy_estimation.introduce_errors(noise, formation, scenario, logger)
+            if num_runs > 1:
+                logger.info("Monte Carlo simulation: %d runs", num_runs)
+                pt.performance_evaluation.monte_carlo_evaluation(formation, scenario, ionosphere, noise, output_root, logger, monte_carlo, sim_iono)
+            else:
+                pt.accuracy_estimation.introduce_errors(noise, formation, scenario, logger)
         compute_all_metrics(
             formation, scenario, ionosphere, noise, output_root / "errors", logger, doNominal=False, sim_iono=sim_iono
         )

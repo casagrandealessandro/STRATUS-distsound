@@ -15,7 +15,7 @@
                 <receiver>True</receiver>
                 <transmitter>True</transmitter>
             </sensor_status_flag>
-            <antenna_uncertainty unit="dB">1</antenna_uncertainty>
+            <antenna_uncertainty unit="dB">0</antenna_uncertainty>
         </instrument>
     </error_sources>
 </noise_and_errors>

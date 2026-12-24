@@ -91,6 +91,7 @@ def load_input_files(xml_path, logger) -> Dict[str, Any]:
     configs: Dict[str, Any] = {}
     simulate_iono = False
     simulate_err = False
+    execute_monte_carlo = False
 
     for child in root.getchildren():
         tag = child.tag
@@ -118,8 +119,11 @@ def load_input_files(xml_path, logger) -> Dict[str, Any]:
         elif tag == "simulate_errors":
             simulate_err = child.text == 'true'
 
+        elif tag == "execute_monte_carlo":
+            execute_monte_carlo = child.text == 'true'
+
     logger.info("Completed loading input configuration sections")
-    return configs, simulate_iono, simulate_err
+    return configs, simulate_iono, simulate_err, execute_monte_carlo
 
 def dict_to_ns(obj):
     """Recursively convert nested dictionaries into DBNamespace objects (SimpleNamespace whose numeric fields expose .dB()).

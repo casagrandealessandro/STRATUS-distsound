@@ -4,7 +4,9 @@
     <formation>./data/input/DRSFormation.xml</formation>
     <scenario>./data/input/DRSScenario.xml</scenario>
     <noise>./data/input/DRSNoise.xml</noise>
+    <monte_carlo>./data/input/DRSMonteCarlo.xml</monte_carlo>
   </config_files>
   <simulate_iono>false</simulate_iono>
-  <simulate_errors>false</simulate_errors>
+  <simulate_errors>true</simulate_errors>
+  <execute_monte_carlo>true</execute_monte_carlo>
 </config>

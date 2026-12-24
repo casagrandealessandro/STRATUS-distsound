@@ -10,6 +10,7 @@ from .scenario import Scenario, Geometry, Layer
 from . import utils
 from .irf_analysis import irf
 from . import prf_check
+from . import performance_evaluation
 
 __all__ = [
     "accuracy_estimation",
@@ -27,4 +28,5 @@ __all__ = [
     "utils",
     "irf",
     "prf_check",
+    "performance_evaluation",
 ]
