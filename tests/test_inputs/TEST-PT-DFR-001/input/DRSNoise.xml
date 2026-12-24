@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- DRS Noise and Error Source Definition -->
+
+<noise_and_errors>
+
+    <noise>
+        <noise_temperature unit="K">2.9e4</noise_temperature>
+        <rfi_temperature unit="K">0</rfi_temperature>
+    </noise>
+
+    <error_sources>
+    </error_sources>
+
+</noise_and_errors>

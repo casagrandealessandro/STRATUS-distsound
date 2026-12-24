@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scenario>
+    <name>DRS Scenario</name>
+    <description>System-level acceptance scenario</description>
+    <target>
+        <layer>
+            <name>Ice</name>
+            <index>0</index>
+            <dielectric_permittivity>3.15</dielectric_permittivity>
+            <loss_tangent>0.0001</loss_tangent>
+            <thickness unit="m">100</thickness>
+            <rms_height unit="m">3.0</rms_height>
+            <rms_slope>0.0</rms_slope>
+        </layer>
+        <layer>
+            <name>Water</name>
+            <index>1</index>
+            <dielectric_permittivity>84.0</dielectric_permittivity>
+            <loss_tangent>0.0001</loss_tangent>
+            <thickness unit="m">9e3</thickness>
+            <rms_height unit="m">3.0</rms_height>
+            <rms_slope>0.0</rms_slope>
+        </layer>
+    </target>
+    <orbit>
+        <altitude unit="m">500e3</altitude>
+        <velocity unit="m/s">1500</velocity>
+        <target_radius unit="m">2634000</target_radius>
+    </orbit>
+</scenario>

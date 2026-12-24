@@ -1,0 +1,3 @@
+Sensor,across_res_formation [m],across_res_pl [m],range_res_vacuum [m],range_res_windowed_vacuum [m],range_res_medium [m],range_res_windowed_medium [m],along_res_focused [m],along_res_unfocused [m]
+Sensor 0,98.376340,7743.286873,14.989623,22.484434,8.379454,12.569181,645.273906,1290.547812
+Sensor 2,98.376340,7743.286873,14.989623,22.484434,8.379454,12.569181,645.273906,1290.547812

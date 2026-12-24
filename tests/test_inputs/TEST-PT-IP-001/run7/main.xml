@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+  <config_files>
+    <formation>tests/test_inputs/TEST-PT-IP-001/run7/DRSFormation.xml</formation>
+    <scenario>tests/test_inputs/TEST-PT-IP-001/run7/DRSScenario.xml</scenario>
+    <ionosphere>tests/test_inputs/TEST-PT-IP-001/run7/DRSIonosphere.xml</ionosphere>
+    <noise>tests/test_inputs/TEST-PT-IP-001/run7/DRSNoise.xml</noise>
+  </config_files>
+  <simulate_iono>true</simulate_iono>
+  <simulate_errors>true</simulate_errors>
+</config>

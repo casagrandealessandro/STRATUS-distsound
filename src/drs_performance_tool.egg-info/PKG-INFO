@@ -1,0 +1,192 @@
+Metadata-Version: 2.4
+Name: drs_performance_tool
+Version: 0.1.0
+Summary: Code package for pyproject-template
+Author: DistSound
+Requires-Python: >=3.13
+Description-Content-Type: text/markdown
+Requires-Dist: lxml>=6.1.0
+Requires-Dist: matplotlib>=3.10.9
+Requires-Dist: numpy>=2.4.4
+Requires-Dist: pandas>=3.0.2
+Requires-Dist: scipy>=1.17.1
+
+ # DRS Performance Tool 
+The `drs_performance_tool` is a modular software framework designed to evaluate the performance of a distributed radar system formation.
+
+The tool coordinates different analysis modules aimed at assessing the electromagnetic and geometrical performance of the sensor formation during the observation scenario.
+
+The execution flow is managed by the `main` module, which initializes the simulation environment, loads the formation configuration, and executes the different performance evaluation steps.
+# Environment setup and running
+The project supports `uv` through the `[tool.uv]` section in `pyproject.toml`, so you can use `uv` to create and manage the Python environment.
+
+## Install `uv`
+If you do not already have `uv` installed, run:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install uv
+```
+
+## 1. Create the environment with `uv`
+From the repository root, run:
+
+```bash
+uv create
+```
+
+Or, if your workflow requires syncing the environment with `pyproject.toml`:
+
+```bash
+uv sync
+```
+
+`uv` reads the project configuration from `pyproject.toml` and manages an isolated environment for you.
+
+## 2. Manual alternative without `uv`
+If you prefer to create the environment manually, use:
+
+On Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+On Windows Command Prompt:
+
+```bat
+python -m venv .venv
+.venv\Scripts\activate.bat
+```
+
+Then install the project dependencies:
+
+```bash
+python -m pip install --upgrade pip
+pip install -e .
+```
+
+This uses the configuration in `pyproject.toml` and installs required packages such as `lxml`, `numpy`, `pandas`, `scipy`, and `matplotlib`.
+
+### For DLR (no windows power shell and no uv)
+Stand in root and make sure that you don't have a .venv folder `ls --all`. If you do, delete it to make sure you have a clean installation `rm -r .venv`. **Make sure to follow this order**.
+
+Now create a place where your environment will live:
+```Terminal
+python -m venv .venv
+```
+
+Then install the project dependencies (this should take some time):
+
+```bash
+python -m pip install --upgrade pip
+pip install -e .
+```
+
+Now activate the environment you created (still on root):
+
+```bash
+source .venv/bin/activate
+```
+
+Now you are ready to continue. Try to run the performance tool as in step 3.
+
+
+## 3. Run the analysis
+Run the tool from the repository root with the default input files:
+
+```bash
+python -m performance_tool.main -i data/input/main.xml -o data/output -l data/logger
+```
+
+The command-line options are:
+
+- `-i`, `--input`: path to the XML index file that references the formation, scenario, noise, and other input files
+- `-o`, `--output`: folder where the generated CSV metrics files are written
+- `-l`, `--log`: folder where the log file is written
+
+When the run completes successfully, the results are written to:
+
+- `data/output/scenario_metrics.csv`
+- `data/output/formation_metrics.csv`
+- `data/logger/DRS-PT.log`
+
+## Testing and Validation
+The `tests` folder contains the automated test modules and the input fixtures used by them. Each test module represents one test activity and contains a `unittest.TestCase` class. The test class exposes one test method for each configured run, while shared execution logic is kept in a helper method within the class.
+
+Each test activity has a dedicated fixture folder under `tests`. A fixture folder can contain one or more run folders. Every run folder contains its own XML configuration files, including `main.xml`, together with the directories used for generated output and logging.
+
+The repository-level `run_tests.py` script builds a `unittest.TestSuite` and registers all test activities and runs in one place. Run the complete test suite from the repository root with:
+
+```bash
+python run_tests.py
+```
+
+The test modules can also be executed individually using Python's `unittest` module, for example:
+
+```bash
+python -m unittest tests.test_pt_ip_001 -v
+```
+
+The current test activities are organized as follows:
+
+- `TEST-DRS-PT-001`: one fixture with its input configuration.
+- `TEST-PT-IP-001`: four independent run folders, one for each input configuration.
+- `TEST-PT-SUR-001`: separate run folders for the available surface scenarios.
+
+# Objects created and metrics flow
+The tool builds a runtime model from the XML input files and then computes performance metrics using the following objects:
+
+- `config`: loaded from the index XML (`data/input/main.xml`) and converted into Python namespaces.
+- `Formation`: created from `config['formation']`, it contains all instruments, transmitter/receiver lists, relative sensor positions, and a `performance` container for formation-level metrics.
+- `Scenario`: created from `config['scenario']`, it contains a list of `Layer` targets and the `Geometry` object from the orbit definition.
+- `Noise`: created from `config['noise']`, it computes correlated and uncorrelated noise power and stores the results in `formation.performance`.
+
+The main computation steps are:
+
+1. Initialize the formation and scenario objects.
+2. Compute noise power for the formation:
+   - correlated noise: `formation.performance.noise_power_corr`
+   - uncorrelated noise: `formation.performance.noise_power_uncorr`
+3. Compute the mean power flux density using `pt.transmitted_signal.run_pfd(formation, scenario.orbit, logger)`.
+4. For each instrument in `formation.instruments`:
+   - compute range resolution and windowed range resolution using target dielectric permittivity
+   - compute along-track resolution for both focused and unfocused processing
+   - compute formation across-track resolution using virtual sensor baselines
+   - compute processing gains: range gain, focused azimuth gain, unfocused azimuth gain
+   - compute surface received power and signal-to-noise ratios (SNR) for the first target layer
+   - compute subsurface power, SNR, and maximum penetration depth for additional layers
+5. Export metrics as CSV files.
+
+# Metric Computation 
+## Mean Power Flux Density 
+The **Mean Power Flux Density** is implemented within the `TransmittedSignal` class, which provides the methods required to evaluate the transmitted electromagnetic power contributions for each sensor.
+
+This metric is evaluated for each transmitting sensor and for the complete sensor formation. It is computed as a function of the elevation angle between the sensor and the victim receiver. 
+
+### Geometry
+### Geometry
+The geometry handling is based on the selection of the middle sensor of the formation as reference. 
+
+The processing steps are:
+
+1. The middle sensor is selected as the reference sensor.
+2. Relative positions of all other sensors are computed.
+3. The variation of the elevation angle is derived during the observation.
+
+This approach allows the coherent summation of the power flux density contributions generated by the transmitting sensors at each observation time.
+
+### Computation
+### Computation
+The Power Flux Density is computed according to **D-02 Eq. 84** using a reference bandwidth equal to **4 kHz**. The computation is performed independently for each transmitting sensor before the coherent formation-level summation.
+
+### Antenna Gain 
+The antenna gain is evaluated assuming antenna efficiency equal to **1**.
+The gain is derived from the antenna radiation pattern by selecting the maximum gain value for each $\theta$ varying $\phi$ using the antenna pattern corresponding to the frequency of **45 MHz**.
+
+The antenna pattern associated with each sensor is defined through the configuration file **DRSFormation.xml** allowing independent antenna configurations for different sensors within the formation.
+
+
+
+

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<noise_and_errors>
+    <noise>
+        <noise_temperature unit="K">2.9e4</noise_temperature>
+        <rfi_temperature unit="K">0</rfi_temperature>
+    </noise>
+    <error_sources>
+        <instrument>
+            <id>1</id>
+            <sensor_position_error>
+                <across_track_error unit="m">10</across_track_error>
+                <along_track_error unit="m">10</along_track_error>
+            </sensor_position_error>
+            <sensor_status_flag><receiver>False</receiver><transmitter>False</transmitter></sensor_status_flag>
+            <antenna_uncertainty unit="dB">1</antenna_uncertainty>
+        </instrument>
+    </error_sources>
+</noise_and_errors>

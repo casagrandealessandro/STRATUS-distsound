@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<formation>
+    <instrument>
+        <id>0</id>
+        <parameters>
+            <central_frequency unit="Hz">45e6</central_frequency>
+            <bandwidth unit="Hz">10e6</bandwidth>
+            <PRF unit="Hz">1200</PRF>
+            <sampling_frequency unit="Hz">200e6</sampling_frequency>
+            <chirp_pulse_width unit="s">100e-6</chirp_pulse_width>
+            <transmitted_power unit="W">100</transmitted_power>
+            <antenna_losses unit="dB">3</antenna_losses>
+            <windowing_factor>1.5</windowing_factor>
+            <antenna_pattern>tests/test_inputs/TEST-DRS-PT-002/scenario_a/input/VDEA1000_ant45.dat</antenna_pattern>
+            <noise_figure unit="dB">5</noise_figure>
+            <altitude unit="m">500e3</altitude>
+            <antenna_cross_polarization><amplitude unit="dB">-100</amplitude><phase unit="rad">0</phase></antenna_cross_polarization>
+        </parameters>
+        <receiver>True</receiver>
+        <transmitter>False</transmitter>
+    </instrument>
+    <instrument>
+        <id>1</id>
+        <parameters>
+            <central_frequency unit="Hz">45e6</central_frequency>
+            <bandwidth unit="Hz">10e6</bandwidth>
+            <PRF unit="Hz">1200</PRF>
+            <sampling_frequency unit="Hz">200e6</sampling_frequency>
+            <chirp_pulse_width unit="s">100e-6</chirp_pulse_width>
+            <transmitted_power unit="W">100</transmitted_power>
+            <antenna_losses unit="dB">3</antenna_losses>
+            <windowing_factor>1.5</windowing_factor>
+            <antenna_pattern>tests/test_inputs/TEST-DRS-PT-002/scenario_a/input/VDEA1000_ant45.dat</antenna_pattern>
+            <noise_figure unit="dB">5</noise_figure>
+            <altitude unit="m">500e3</altitude>
+            <antenna_cross_polarization><amplitude unit="dB">-100</amplitude><phase unit="rad">0</phase></antenna_cross_polarization>
+        </parameters>
+        <receiver>True</receiver>
+        <transmitter>True</transmitter>
+    </instrument>
+    <instrument>
+        <id>2</id>
+        <parameters>
+            <central_frequency unit="Hz">45e6</central_frequency>
+            <bandwidth unit="Hz">10e6</bandwidth>
+            <PRF unit="Hz">1200</PRF>
+            <sampling_frequency unit="Hz">200e6</sampling_frequency>
+            <chirp_pulse_width unit="s">100e-6</chirp_pulse_width>
+            <transmitted_power unit="W">100</transmitted_power>
+            <antenna_losses unit="dB">3</antenna_losses>
+            <windowing_factor>1.5</windowing_factor>
+            <antenna_pattern>tests/test_inputs/TEST-DRS-PT-002/scenario_a/input/VDEA1000_ant45.dat</antenna_pattern>
+            <noise_figure unit="dB">5</noise_figure>
+            <altitude unit="m">500e3</altitude>
+            <antenna_cross_polarization><amplitude unit="dB">-100</amplitude><phase unit="rad">0</phase></antenna_cross_polarization>
+        </parameters>
+        <receiver>True</receiver>
+        <transmitter>True</transmitter>
+    </instrument>
+    <polarization>
+        <type>circular</type>
+        <mode_tx>L,R</mode_tx>
+        <mode_rx>L,R</mode_rx>
+    </polarization>
+    <distances>
+        <along_track unit="m">20000</along_track>
+        <across_track unit="m">30000</across_track>
+    </distances>
+</formation>

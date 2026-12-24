@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scenario>
+    <name>DRS Scenario</name>
+    <description>System-level acceptance scenario</description>
+    <target>
+        <layer>
+            <name>Surface</name>
+            <index>0</index>
+            <dielectric_permittivity>3.0</dielectric_permittivity>
+            <loss_tangent>0.0001</loss_tangent>
+            <thickness unit="m">100</thickness>
+            <rms_height unit="m">0</rms_height>
+            <rms_slope>0</rms_slope>
+        </layer>
+        <layer>
+            <name>Subsurface 1</name>
+            <index>1</index>
+            <dielectric_permittivity>4.0</dielectric_permittivity>
+            <loss_tangent>0.0001</loss_tangent>
+            <thickness unit="m">100</thickness>
+            <rms_height unit="m">0</rms_height>
+            <rms_slope>0</rms_slope>
+        </layer>
+        <layer>
+            <name>Subsurface 2</name>
+            <index>2</index>
+            <dielectric_permittivity>3.0</dielectric_permittivity>
+            <loss_tangent>0.0001</loss_tangent>
+            <thickness unit="m">100</thickness>
+            <rms_height unit="m">0</rms_height>
+            <rms_slope>0</rms_slope>
+        </layer>
+    </target>
+    <orbit>
+        <altitude unit="m">500e3</altitude>
+        <velocity unit="m/s">7613</velocity>
+        <target_radius unit="m">6371000</target_radius>
+    </orbit>
+</scenario>

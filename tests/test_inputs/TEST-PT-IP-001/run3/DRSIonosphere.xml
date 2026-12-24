@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- DRS Ionosphere Definition -->
+
+<ionosphere>
+    <simulate_iono>true</simulate_iono>
+    <!-- <calculate_background>true</calculate_background> -->
+    <useChapman>true</useChapman>
+    <useNeQuick>false</useNeQuick>
+
+    <calculate_turbulent>true</calculate_turbulent>
+
+    <NeQuick>
+        <sfu>100</sfu>
+    </NeQuick>
+
+    <!-- Vertical region under consideration -->
+    <lower_height unit="m">200e3</lower_height>
+    <upper_height unit="m">400e3</upper_height>
+    <number_height_samples> 200 </number_height_samples>
+
+    <!-- Chapman parameters -->
+    <vertical_TEC unit="TECU">9.5</vertical_TEC>
+    <height_max_ionization unit="m">300e3</height_max_ionization>
+    <along_track_gradient unit="TECU/km">0.5</along_track_gradient>
+
+    <!-- Turbulent (scintillation) parameters -->
+    <power_law_parameter>1.3</power_law_parameter>
+    <CkL>1e31</CkL>
+    <turbulent_lo unit="m">1e3</turbulent_lo>
+    <anisotropy_a>5</anisotropy_a>
+    <anisotropy_b>2</anisotropy_b>
+
+    <!-- Geometry parameters -->
+    <use_geomagnetic_field>true</use_geomagnetic_field>
+    <sigma_B_ned>
+        <N>144e-9</N>
+        <E>136e-9</E>
+        <D>293e-9</D>
+    </sigma_B_ned> <!-- These values shouldn't be touched, are from literature 10.1186/s40623-022-01572-y-->
+    <target_location>
+        <longitude unit="deg">-45</longitude>
+        <latitude unit="deg">65</latitude>
+    </target_location>
+    <date>
+        <year>2026</year>
+        <month>9</month>
+        <day>1</day>
+        <ut>15</ut>
+    </date>
+
+    <!-- Range autofocus -->
+    <range_autofocus>
+        <gamma>0.5</gamma>
+        <N>100</N>
+    </range_autofocus>
+
+    <!-- Faraday rotation -->
+    <faraday_rotation>
+        <SNR>-20</SNR>
+    </faraday_rotation>
+
+</ionosphere>

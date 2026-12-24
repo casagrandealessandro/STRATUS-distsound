@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+  <config_files>
+    <formation>./data/input/DRSFormation.xml</formation>
+    <scenario>./data/input/DRSScenario.xml</scenario>
+    <noise>./data/input/DRSNoise.xml</noise>
+  </config_files>
+  <simulate_iono>false</simulate_iono>
+  <simulate_errors>false</simulate_errors>
+</config>

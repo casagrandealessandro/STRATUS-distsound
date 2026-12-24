@@ -1,0 +1,13 @@
+geometry,mode,layer_index,look_angle [deg],clutter_power [dB],surface_power [dB],scr [dB]
+spherical,focused,0,1.65727414e+00,-inf,-2.93231243e+01,inf
+spherical,focused,1,2.24371622e+00,-inf,-2.93231243e+01,inf
+spherical,focused,2,2.24371622e+00,-inf,-2.93231243e+01,inf
+spherical,unfocused,0,1.65727414e+00,-inf,-3.23334242e+01,inf
+spherical,unfocused,1,2.24371622e+00,-inf,-3.23334242e+01,inf
+spherical,unfocused,2,2.24371622e+00,-inf,-3.23334242e+01,inf
+flat,focused,0,1.53664489e+00,-inf,-2.93231243e+01,inf
+flat,focused,1,2.08036725e+00,-inf,-2.93231243e+01,inf
+flat,focused,2,2.08036725e+00,-inf,-2.93231243e+01,inf
+flat,unfocused,0,1.53664489e+00,-inf,-3.23334242e+01,inf
+flat,unfocused,1,2.08036725e+00,-inf,-3.23334242e+01,inf
+flat,unfocused,2,2.08036725e+00,-inf,-3.23334242e+01,inf
